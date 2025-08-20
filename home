@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makeitdm — Digital Marketing</title>
+<meta name="description" content="Makeitdm: SEO, Google Ads, Meta Ads, Social Media, Content, WordPress.">
+<style>
+/* ========= THEME (from your logo) ========= */
+:root{
+  --navy:#0f2740;      /* deep navy */
+  --orange:#ff9a2a;    /* warm orange */
+  --gold:#caa11a;
+  --ink:#0e1320;
+  --muted:#6b7280;
+  --line:#ece8da;
+  --soft:#fff7e5;
+  --bg:#ffffff;
+}
+/* ========= RESET ========= */
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+
+/* ========= LAYOUT ========= */
+.container{max-width:1080px;margin:0 auto;padding:0 16px}
+.header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #f1efe6}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy)}
+.brand img{height:34px;width:34px;border-radius:6px;object-fit:cover}
+.nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.nav a{padding:8px 10px;border-radius:8px}
+.nav a.active{background:rgba(15,39,64,.06)}
+
+.hero{padding:64px 0;background:
+  radial-gradient(900px 500px at 80% -15%, rgba(255,154,42,.16), transparent 40%),
+  linear-gradient(180deg,var(--soft) 0%, #ffffff 55%); border-bottom:1px solid #f1efe6}
+h1,h2,h3{letter-spacing:.02em}
+.section{padding:56px 0}
+.card{border:1px solid #eee;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.card.pad{padding:20px}
+.grid{display:grid;gap:20px}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){
+  .grid.cols-2,.grid.cols-3{grid-template-columns:1fr}
+  .nav{overflow:auto}
+}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--navy);color:#fff;background:var(--navy);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy)}
+.badge{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;background:#fff}
+.tag{display:inline-block;padding:.2rem .5rem;border-radius:8px;background:rgba(255,154,42,.12);border:1px solid rgba(255,154,42,.25);font-size:.8rem;color:#7a4b00}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+
+/* Portfolio */
+.port-img{height:200px;width:100%;object-fit:cover;border-radius:12px}
+
+/* Footer */
+.footer{background:var(--navy);color:#e7f0ff;padding:24px 0;margin-top:32px}
+.footer a{color:#e7f0ff;opacity:.9}
+.footer a:hover{opacity:1}
+
+/* Admin */
+.admin-pill{position:fixed;right:16px;bottom:16px;z-index:60;background:#facc15;border:none;color:#111;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+.off{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;z-index:70}
+.panel{position:absolute;right:0;top:0;height:100%;width:420px;max-width:95vw;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.phead{padding:14px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.pbody{padding:14px 16px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid #eee;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{padding:8px 10px;border-radius:8px;border:1px solid #eee;background:#fafafa;cursor:pointer}
+.tabs button.active{background:#111;color:#fff;border-color:#111}
+input,textarea,select{width:100%;padding:10px;border:1px solid #e6e6e6;border-radius:10px}
+label{font-size:.9rem;color:#444}
+hr{border:none;border-top:1px solid #eee;margin:14px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.row{display:grid;gap:10px}
+.row.cols-2{grid-template-columns:1fr 1fr}
+.row.cols-3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:720px){ .row.cols-2,.row.cols-3{grid-template-columns:1fr} }
+.notice{padding:10px 12px;border:1px dashed #e6e6e6;border-radius:10px;background:#fffef7}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<!-- ========= HEADER ========= -->
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" data-nav><img id="logoImg" alt="logo">
+      <span id="brandName">Makeitdm</span>
+    </a>
+    <nav class="nav" id="navMenu">
+      <!-- links rendered by JS -->
+    </nav>
+  </div>
+</header>
+
+<!-- ========= HOME ========= -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="badge" id="homeTag">SEO • Google Ads • Meta Ads • Social • Content • WordPress</span>
+    <h1 class="display" id="homeTitle" style="margin:.4em 0 .2em 0; font-size:clamp(28px,4vw,40px);">We grow brands with clear, data‑driven marketing.</h1>
+    <p class="lead" id="homeSub" style="color:var(--muted); max-width:820px">From search visibility to high‑intent ads and social storytelling — Makeitdm delivers measurable results and clean reporting.</p>
+    <div id="homeBullets" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="#services" class="btn" data-nav><span class="icon">⬇️</span> View Services</a>
+      <a href="#contact" class="btn ghost" data-nav>Get a Free Audit</a>
+    </div>
+    <div style="margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid #eee">
+      <img id="homeImg" alt="hero" style="width:100%;height:360px;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<!-- ========= ABOUT ========= -->
+<section class="section" id="about">
+  <div class="container grid cols-2">
+    <div>
+      <h2 id="aboutHeadline">About Us</h2>
+      <p class="lead" id="aboutLead">Makeitdm is a freelance studio focused on practical growth.</p>
+      <p id="aboutBody">We bring a mix of analytical thinking and creative execution. Clear plans, clean builds, and honest reporting.</p>
+      <div id="aboutChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="card">
+      <img id="aboutImg" alt="about" style="width:100%;height:100%;max-height:360px;object-fit:cover;border-radius:16px">
+    </div>
+  </div>
+</section>
+
+<!-- ========= SERVICES ========= -->
+<section class="section" id="services">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0">Services</h2>
+      <a href="#contact" class="btn ghost" data-nav>Start a Project</a>
+    </div>
+    <div id="servicesList" class="grid cols-2" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ========= PORTFOLIO ========= -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0">Portfolio</h2>
+      <div id="filters" style="display:flex;gap:8px;flex-wrap:wrap">
+        <!-- filters -->
+      </div>
+    </div>
+    <div id="portfolioGrid" class="grid cols-3" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ========= BLOG ========= -->
+<section class="section" id="blog">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">Blog & Insights</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="blogCategory" style="min-width:160px"></select>
+        <input id="blogSearch" type="search" placeholder="Search…" style="min-width:200px">
+      </div>
+    </div>
+    <p class="small" style="margin-top:6px">Future‑dated posts remain hidden until their publish date.</p>
+    <div id="blogGrid" class="grid cols-3" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<section class="section" id="contact">
+  <div class="container grid cols-2">
+    <div>
+      <h2>Contact</h2>
+      <form id="contactForm" class="card pad" novalidate>
+        <div class="row"><label>Name</label><input required></div>
+        <div class="row"><label>Email</label><input type="email" required></div>
+        <div class="row"><label>Message</label><textarea rows="5" required></textarea></div>
+        <button class="btn" type="submit">Send</button>
+        <div class="small" style="margin-top:6px">You’ll get a reply within 24 hours.</div>
+      </form>
+    </div>
+    <div class="card pad">
+      <h3 style="margin-top:0">Talk to us</h3>
+      <div style="margin:8px 0">
+        <div><strong>Email</strong></div>
+        <a id="ctEmail" href="#">youremail@example.com</a>
+      </div>
+      <div style="margin:8px 0">
+        <div><strong>WhatsApp</strong></div>
+        <a id="ctWA" href="#" target="_blank" rel="noopener">+91 00000 00000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div id="footerText">© <span id="year"></span> Makeitdm — Digital Marketing Studio</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="#home" data-nav>Top</a>
+      <a href="#services" data-nav>Services</a>
+      <a href="#contact" data-nav>Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========= ADMIN BUTTON / PANEL ========= -->
+<button class="admin-pill" id="adminOpen">⚙ Admin</button>
+<div class="off" id="adminShade" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="phead">
+      <strong>Admin Panel</strong>
+      <button id="adminClose" class="btn ghost" style="border-color:#ddd">Close</button>
+    </div>
+    <div class="pbody">
+      <div id="gate">
+        <div class="row">
+          <label>Passcode</label>
+          <input type="password" id="adminPass" placeholder="Enter passcode">
+          <div class="small">Default: <code>makeitdm2025</code> (change in code).</div>
+          <button class="btn" id="adminLogin" style="margin-top:6px">Unlock</button>
+        </div>
+        <hr>
+      </div>
+
+      <div id="area" class="hide">
+        <div class="tabs" id="tabs">
+          <button data-tab="tabBasics" class="active">Basics</button>
+          <button data-tab="tabHome">Home</button>
+          <button data-tab="tabAbout">About</button>
+          <button data-tab="tabServices">Services</button>
+          <button data-tab="tabPortfolio">Portfolio</button>
+          <button data-tab="tabBlog">Blog</button>
+          <button data-tab="tabContact">Contact</button>
+          <button data-tab="tabDanger" class="danger">Storage</button>
+        </div>
+
+        <!-- BASICS -->
+        <div id="tabBasics">
+          <div class="row cols-2">
+            <div><label>Brand Name</label><input id="f_brand_name"></div>
+            <div><label>Logo URL</label><input id="f_brand_logo" placeholder="Leave empty to use default inline logo"></div>
+          </div>
+          <div class="row"><label>Footer Text</label><input id="f_footer_text" placeholder="© YEAR Makeitdm — Digital Marketing Studio"></div>
+          <div class="row">
+            <div class="notice small">Navigation (hash routing): Home (#home), About (#about), Services (#services), Portfolio (#portfolio), Blog (#blog), Contact (#contact). You can rename labels below.</div>
+          </div>
+          <div class="row cols-3">
+            <div><label>Menu 1 label</label><input id="m1"></div>
+            <div><label>Menu 2 label</label><input id="m2"></div>
+            <div><label>Menu 3 label</label><input id="m3"></div>
+            <div><label>Menu 4 label</label><input id="m4"></div>
+            <div><label>Menu 5 label</label><input id="m5"></div>
+            <div><label>Menu 6 label</label><input id="m6"></div>
+          </div>
+          <button class="btn" id="saveBasics" style="margin-top:8px">Save Basics</button>
+        </div>
+
+        <!-- HOME -->
+        <div id="tabHome" class="hide">
+          <div class="row">
+            <label>Tagline</label><input id="f_home_tag">
+            <label>Hero Title</label><input id="f_home_title">
+            <label>Hero Subtitle</label><textarea id="f_home_sub" rows="2"></textarea>
+            <label>Hero Image URL</label><input id="f_home_img">
+            <label>Bullets (comma separated)</label><input id="f_home_bullets">
+          </div>
+          <button class="btn" id="saveHome" style="margin-top:8px">Save Home</button>
+        </div>
+
+        <!-- ABOUT -->
+        <div id="tabAbout" class="hide">
+          <div class="row cols-2">
+            <div><label>Headline</label><input id="f_about_head"></div>
+            <div><label>Image URL</label><input id="f_about_img"></div>
+          </div>
+          <div class="row">
+            <label>Lead</label><textarea id="f_about_lead" rows="2"></textarea>
+            <label>Body</label><textarea id="f_about_body" rows="3"></textarea>
+            <label>Chips (comma separated)</label><input id="f_about_chips">
+          </div>
+          <button class="btn" id="saveAbout" style="margin-top:8px">Save About</button>
+        </div>
+
+        <!-- SERVICES -->
+        <div id="tabServices" class="hide">
+          <form id="svcForm" class="row cols-3">
+            <div><label>Title</label><input id="svc_title" placeholder="SEO"></div>
+            <div><label>Description</label><input id="svc_desc" placeholder="Short description"></div>
+            <div><label>Icon (emoji or text)</label><input id="svc_icon" placeholder="🔎"></div>
+            <div class="row" style="grid-column:1/-1"><button class="btn" id="svc_add">Add/Update</button> <button class="btn ghost" id="svc_clear" style="margin-left:8px">Clear All (local)</button></div>
+          </form>
+          <div class="small">Tip: use simple emoji (🔎 📈 📣 🌐 ✍️) to avoid external icon fonts.</div>
+        </div>
+
+        <!-- PORTFOLIO -->
+        <div id="tabPortfolio" class="hide">
+          <form id="pForm" class="row cols-2">
+            <div><label>Project Title</label><input id="p_title"></div>
+            <div>
+              <label>Category</label>
+              <select id="p_cat"><option>SEO</option><option>Ads</option><option>Social</option><option>Content</option></select>
+            </div>
+            <div><label>Tags (comma)</label><input id="p_tags"></div>
+            <div><label>Cover Image URL</label><input id="p_cover"></div>
+            <div class="row" style="grid-column:1/-1"><label>Description</label><textarea id="p_desc" rows="2"></textarea></div>
+            <div><label>Meta (results/tools)</label><input id="p_meta"></div>
+            <div class="row" style="grid-column:1/-1"><button class="btn" id="p_add">Add/Update</button> <button class="btn ghost" id="p_clear" style="margin-left:8px">Clear All (local)</button></div>
+          </form>
+        </div>
+
+        <!-- BLOG -->
+        <div id="tabBlog" class="hide">
+          <form id="bForm" class="row cols-3">
+            <div><label>Title</label><input id="b_title"></div>
+            <div><label>Category</label><input id="b_category" placeholder="SEO/PPC/Social"></div>
+            <div><label>Tags (comma)</label><input id="b_tags"></div>
+            <div style="grid-column:1/-1"><label>Cover Image URL</label><input id="b_cover"></div>
+            <div style="grid-column:1/-1"><label>Excerpt</label><textarea id="b_excerpt" rows="2"></textarea></div>
+            <div><label>Publish Date</label><input id="b_date" type="date"></div>
+            <div><label>Read mins</label><input id="b_mins" type="number" min="1" value="5"></div>
+            <div style="grid-column:1/-1" class="row"><button class="btn" id="b_add">Add/Update</button> <button class="btn ghost" id="b_clear" style="margin-left:8px">Clear All (local)</button></div>
+          </form>
+        </div>
+
+        <!-- CONTACT -->
+        <div id="tabContact" class="hide">
+          <div class="row cols-3">
+            <div><label>Email</label><input id="f_email"></div>
+            <div><label>WhatsApp</label><input id="f_wa"></div>
+            <div><label>WhatsApp Link</label><input id="f_wa_link" placeholder="https://wa.me/91XXXXXXXXXX"></div>
+          </div>
+          <button class="btn" id="saveContact" style="margin-top:8px">Save Contact</button>
+        </div>
+
+        <!-- STORAGE -->
+        <div id="tabDanger" class="hide">
+          <div class="notice">All edits save to <strong>localStorage</strong> in this browser. To make permanent for all visitors, export this HTML after editing and redeploy it.</div>
+          <button class="btn ghost" id="clearAll" style="margin-top:10px">Clear ALL local data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Micro CMS (no external requests) ===== */
+(() => {
+  const PASS='makeitdm2025';               // << change your admin passcode
+  const KEY='mkdm_sites_embed_v1';
+  const today=new Date().toISOString().slice(0,10);
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+
+  // Tiny inline SVG as default logo (avoids 404 if user forgets to set)
+  const INLINE_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2740"/><stop offset="1" stop-color="#ff9a2a"/></linearGradient></defs><rect width="120" height="120" rx="16" fill="url(#g)"/><path d="M28 85V35l22 22 20-20 22 22v26h-14V70l-8-8-20 20-8-8v11z" fill="#fff"/></svg>`
+  );
+
+  const DEFAULT={
+    brand:{name:'Makeitdm',logo:INLINE_LOGO},
+    footer:{text:'© YEAR Makeitdm — Digital Marketing Studio'},
+    menu:['Home','About','Services','Portfolio','Blog','Contact'],
+    home:{
+      tag:'SEO • Google Ads • Meta Ads • Social • Content • WordPress',
+      title:'We grow brands with clear, data‑driven marketing.',
+      sub:'From search visibility to high‑intent ads and social storytelling — Makeitdm delivers measurable results and clean reporting.',
+      img:'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop',
+      bullets:['ROI Focus','Fast Setup','Transparent KPIs']
+    },
+    about:{
+      headline:'About Us',
+      lead:'Makeitdm is a freelance studio focused on practical growth.',
+      body:'We bring a mix of analytical thinking and creative execution. Clear plans, clean builds, and honest reporting.',
+      chips:['Google Ads Certified','Meta Ads','WordPress','Content Strategy'],
+      img:'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop'
+    },
+    services:[
+      {id:'s1',icon:'🔎',title:'SEO',desc:'On‑page, technical, schema & reporting.'},
+      {id:'s2',icon:'🅖',title:'Google Ads',desc:'Search, Display, YouTube & PMax.'},
+      {id:'s3',icon:'📣',title:'Meta Ads',desc:'Full‑funnel FB/IG, creative testing & retargeting.'},
+      {id:'s4',icon:'👥',title:'Social Media',desc:'Calendars, creatives, community, analytics.'},
+      {id:'s5',icon:'✍️',title:'Content',desc:'Blogs, landing pages, ad copy & email flows.'},
+      {id:'s6',icon:'🌐',title:'WordPress',desc:'Setup, on‑page SEO, speed & UX polish.'}
+    ],
+    portfolio:[
+      {id:'p1',title:'SEO Cleanup & Backlinks',category:'SEO',tags:['On‑page','Backlinks'],
+       cover:'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop',
+       desc:'Technical fixes and quality backlinks to grow organic impressions.',
+       meta:'+58% clicks in 8 weeks · Tools: GSC, GKP, Ubersuggest'},
+      {id:'p2',title:'Lead Gen with Google Search Ads',category:'Ads',tags:['Google Ads','Lead Gen'],
+       cover:'https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop',
+       desc:'Intent ad groups, negatives, conversion tracking & bid tuning.',
+       meta:'CPL down 33% in 30 days'}
+    ],
+    blog:[
+      {id:'b1',title:'SEO Quick Wins for New Sites',excerpt:'On‑page fixes & tracking in 7 days.',
+       cover:'https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1200&auto=format&fit=crop',
+       category:'SEO',tags:['On‑page','Tracking'],publish_date:today,read_mins:6}
+    ],
+    contact:{email:'youremail@example.com',wa:'+91 00000 00000',wa_link:'https://wa.me/910000000000'}
+  };
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || DEFAULT; } catch { return DEFAULT; } };
+  const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+  let D = load();
+
+  /* -------- Renderers -------- */
+  function renderHeader(){
+    $('#brandName').textContent = D.brand.name || 'Makeitdm';
+    $('#logoImg').src = D.brand.logo || INLINE_LOGO;
+    const ids = ['#home','#about','#services','#portfolio','#blog','#contact'];
+    const menu = $('#navMenu');
+    menu.innerHTML = D.menu.map((t,i)=>`<a href="${ids[i]}" data-nav>${t}</a>`).join('');
+    // active link by hash
+    const setActive = ()=> {
+      const h = location.hash || '#home';
+      $$('#navMenu a').forEach(a=> a.classList.toggle('active', a.getAttribute('href')===h));
+    };
+    setActive(); window.addEventListener('hashchange', setActive, {passive:true});
+  }
+  function renderFooter(){
+    $('#year').textContent = new Date().getFullYear();
+    $('#footerText').textContent = (D.footer.text || '').replace('YEAR', new Date().getFullYear());
+  }
+  function renderHome(){
+    $('#homeTag').textContent = D.home.tag;
+    $('#homeTitle').textContent = D.home.title;
+    $('#homeSub').textContent = D.home.sub;
+    $('#homeImg').src = D.home.img;
+    $('#homeBullets').innerHTML = (D.home.bullets||[]).map(x=>`<span class="badge">${x}</span>`).join(' ');
+  }
+  function renderAbout(){
+    $('#aboutHeadline').textContent = D.about.headline;
+    $('#aboutLead').textContent = D.about.lead;
+    $('#aboutBody').textContent = D.about.body;
+    $('#aboutImg').src = D.about.img;
+    $('#aboutChips').innerHTML = (D.about.chips||[]).map(c=>`<span class="badge">${c}</span>`).join(' ');
+  }
+  function renderServices(){
+    $('#servicesList').innerHTML = (D.services||[]).map(s=>`
+      <div class="card pad" style="display:flex;gap:10px;align-items:flex-start">
+        <div style="font-size:22px;line-height:1">${s.icon||'⭐'}</div>
+        <div>
+          <div style="font-weight:600">${s.title}</div>
+          <div class="small" style="margin-top:4px">${s.desc||''}</div>
+        </div>
+      </div>`).join('');
+  }
+  function renderPortfolio(filter='all'){
+    const grid = $('#portfolioGrid');
+    grid.innerHTML = (D.portfolio||[])
+      .filter(p => filter==='all' ? true : p.category===filter)
+      .map(p=>`
+        <div class="card pad">
+          <img class="port-img" src="${p.cover}" alt="${p.title}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div style="font-weight:600">${p.title}</div>
+            <span class="badge">${p.category}</span>
+          </div>
+          <div class="small" style="margin-top:6px">${p.desc||''}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            ${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+          <div class="small" style="margin-top:6px;color:#666">${p.meta||''}</div>
+        </div>`).join('');
+    // filters
+    const cats = ['all', ...new Set((D.portfolio||[]).map(p=>p.category))];
+    $('#filters').innerHTML = cats.map(c=>`<a href="#" data-filter="${c}" class="badge">${c}</a>`).join(' ');
+    $$('#filters [data-filter]').forEach(a=>{
+      a.addEventListener('click', e=>{e.preventDefault(); renderPortfolio(a.dataset.filter);},{passive:false});
+    });
+  }
+  function renderBlog(){
+    const sel = $('#blogCategory'), q = $('#blogSearch'), grid = $('#blogGrid');
+    const cats = [...new Set((D.blog||[]).map(p=>p.category))];
+    sel.innerHTML = `<option value="all">All</option>` + cats.map(c=>`<option>${c}</option>`).join('');
+    function isPub(p){ return (p.publish_date||'') <= today; }
+    function draw(){
+      const kw = (q.value||'').toLowerCase();
+      const cat = sel.value || 'all';
+      const arr = (D.blog||[])
+        .filter(isPub)
+        .filter(p=>cat==='all' ? true : p.category===cat)
+        .filter(p => (p.title+' '+p.excerpt+' '+(p.tags||[]).join(' ')).toLowerCase().includes(kw))
+        .sort((a,b)=> (b.publish_date||'').localeCompare(a.publish_date||''));
+      grid.innerHTML = arr.length ? '' : `<div class="notice">No posts yet.</div>`;
+      arr.forEach(p=>{
+        const card = document.createElement('div');
+        card.className='card pad';
+        card.innerHTML = `
+          <img src="${p.cover}" alt="${p.title}" style="height:180px;width:100%;object-fit:cover;border-radius:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <span class="badge">${p.category}</span>
+            <span class="small">${new Date(p.publish_date).toLocaleDateString()}</span>
+          </div>
+          <div style="font-weight:600;margin-top:6px">${p.title}</div>
+          <div class="small" style="margin-top:6px">${p.excerpt}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            ${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+    sel.addEventListener('change', draw, {passive:true});
+    q.addEventListener('input', draw, {passive:true});
+    draw();
+  }
+  function renderContact(){
+    const e = $('#ctEmail'), w = $('#ctWA');
+    e.textContent = D.contact.email; e.href = 'mailto:'+D.contact.email;
+    w.textContent = D.contact.wa; w.href = D.contact.wa_link;
+  }
+
+  /* -------- Admin (no frameworks) -------- */
+  const shade = $('#adminShade'), openBtn = $('#adminOpen'), closeBtn = $('#adminClose');
+  openBtn.addEventListener('click', ()=>{shade.style.display='block';}, {passive:true});
+  closeBtn.addEventListener('click', ()=>{shade.style.display='none';}, {passive:true});
+  shade.addEventListener('click', (e)=>{ if(e.target===shade) shade.style.display='none'; }, {passive:false});
+
+  $('#adminLogin').addEventListener('click', ()=>{
+    if($('#adminPass').value!==PASS){ alert('Wrong passcode'); return; }
+    $('#gate').classList.add('hide'); $('#area').classList.remove('hide');
+    // Fill forms
+    $('#f_brand_name').value=D.brand.name||'';
+    $('#f_brand_logo').value=D.brand.logo===INLINE_LOGO?'':(D.brand.logo||'');
+    $('#f_footer_text').value=D.footer.text||'';
+    ['m1','m2','m3','m4','m5','m6'].forEach((id,i)=> $('#'+id).value = D.menu[i] || '');
+    // Home
+    $('#f_home_tag').value=D.home.tag; $('#f_home_title').value=D.home.title; $('#f_home_sub').value=D.home.sub;
+    $('#f_home_img').value=D.home.img; $('#f_home_bullets').value=(D.home.bullets||[]).join(', ');
+    // About
+    $('#f_about_head').value=D.about.headline; $('#f_about_lead').value=D.about.lead;
+    $('#f_about_body').value=D.about.body; $('#f_about_chips').value=(D.about.chips||[]).join(', ');
+    $('#f_about_img').value=D.about.img;
+    // Contact
+    $('#f_email').value=D.contact.email; $('#f_wa').value=D.contact.wa; $('#f_wa_link').value=D.contact.wa_link;
+  }, {passive:true});
+
+  // Tabs
+  $$('#tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$('#tabs button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ['tabBasics','tabHome','tabAbout','tabServices','tabPortfolio','tabBlog','tabContact','tabDanger']
+        .forEach(id=> $('#'+id).classList.toggle('hide', btn.dataset.tab!==id));
+    }, {passive:true});
+  });
+
+  // Save handlers
+  $('#saveBasics').addEventListener('click', ()=>{
+    const nd = load();
+    nd.brand.name = $('#f_brand_name').value.trim() || 'Makeitdm';
+    nd.brand.logo = ($('#f_brand_logo').value.trim() || INLINE_LOGO);
+    nd.footer.text = $('#f_footer_text').value.trim() || DEFAULT.footer.text;
+    nd.menu = ['m1','m2','m3','m4','m5','m6'].map(id => $('#'+id).value.trim()).map((t,i)=> t || DEFAULT.menu[i]);
+    save(nd); D=nd; renderHeader(); renderFooter(); alert('Saved');
+  }, {passive:false});
+
+  $('#saveHome').addEventListener('click', ()=>{
+    const nd=load();
+    nd.home.tag=$('#f_home_tag').value.trim();
+    nd.home.title=$('#f_home_title').value.trim();
+    nd.home.sub=$('#f_home_sub').value.trim();
+    nd.home.img=$('#f_home_img').value.trim();
+    nd.home.bullets=$('#f_home_bullets').value.split(',').map(s=>s.trim()).filter(Boolean);
+    save(nd); D=nd; renderHome(); alert('Home saved');
+  }, {passive:false});
+
+  $('#saveAbout').addEventListener('click', ()=>{
+    const nd=load();
+    nd.about.headline=$('#f_about_head').value.trim();
+    nd.about.lead=$('#f_about_lead').value.trim();
+    nd.about.body=$('#f_about_body').value.trim();
+    nd.about.chips=$('#f_about_chips').value.split(',').map(s=>s.trim()).filter(Boolean);
+    nd.about.img=$('#f_about_img').value.trim();
+    save(nd); D=nd; renderAbout(); alert('About saved');
+  }, {passive:false});
+
+  $('#svc_add').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const nd=load(); nd.services=nd.services||[];
+    nd.services.unshift({id:'s'+Date.now(), icon:$('#svc_icon').value||'⭐', title:$('#svc_title').value.trim(), desc:$('#svc_desc').value.trim()});
+    save(nd); D=nd; renderServices(); alert('Service added');
+  }, {passive:false});
+  $('#svc_clear').addEventListener('click', (e)=>{
+    e.preventDefault(); if(!confirm('Clear ALL services (local only)?')) return;
+    const nd=load(); nd.services=[]; save(nd); D=nd; renderServices();
+  }, {passive:false});
+
+  $('#p_add').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const nd=load(); nd.portfolio=nd.portfolio||[];
+    nd.portfolio.unshift({
+      id:'p'+Date.now(),
+      title:$('#p_title').value.trim(),
+      category:$('#p_cat').value.trim(),
+      tags:$('#p_tags').value.split(',').map(s=>s.trim()).filter(Boolean),
+      cover:$('#p_cover').value.trim(),
+      desc:$('#p_desc').value.trim(),
+      meta:$('#p_meta').value.trim()
+    });
+    save(nd); D=nd; renderPortfolio(); alert('Project added');
+  }, {passive:false});
+  $('#p_clear').addEventListener('click', (e)=>{
+    e.preventDefault(); if(!confirm('Clear ALL projects (local only)?')) return;
+    const nd=load(); nd.portfolio=[]; save(nd); D=nd; renderPortfolio();
+  }, {passive:false});
+
+  $('#b_add').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const nd=load(); nd.blog=nd.blog||[];
+    nd.blog.unshift({
+      id:'b'+Date.now(),
+      title:$('#b_title').value.trim(),
+      excerpt:$('#b_excerpt').value.trim(),
+      cover:$('#b_cover').value.trim(),
+      category:$('#b_category').value.trim(),
+      tags:$('#b_tags').value.split(',').map(s=>s.trim()).filter(Boolean),
+      publish_date:$('#b_date').value || today,
+      read_mins:parseInt($('#b_mins').value||'5',10)
+    });
+    save(nd); D=nd; renderBlog(); alert('Post added');
+  }, {passive:false});
+  $('#b_clear').addEventListener('click', (e)=>{
+    e.preventDefault(); if(!confirm('Clear ALL posts (local only)?')) return;
+    const nd=load(); nd.blog=[]; save(nd); D=nd; renderBlog();
+  }, {passive:false});
+
+  $('#saveContact').addEventListener('click', ()=>{
+    const nd=load();
+    nd.contact.email=$('#f_email').value.trim(); nd.contact.wa=$('#f_wa').value.trim(); nd.contact.wa_link=$('#f_wa_link').value.trim();
+    save(nd); D=nd; renderContact(); alert('Contact saved');
+  }, {passive:false});
+
+  $('#clearAll').addEventListener('click', ()=>{
+    if(!confirm('Clear ALL local edits?')) return;
+    localStorage.removeItem(KEY); D=load(); location.reload();
+  }, {passive:false});
+
+  // Contact form → mailto (no CORS)
+  $('#contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const [name,email,msg] = e.target.querySelectorAll('input, textarea');
+    if(!name.value || !email.value || !msg.value){ alert('Please complete the form.'); return; }
+    const subject = encodeURIComponent('Project inquiry from '+name.value);
+    const body = encodeURIComponent(`${msg.value}\n\nFrom: ${name.value}\nEmail: ${email.value}`);
+    location.href = `mailto:${D.contact.email}?subject=${subject}&body=${body}`;
+  }, {passive:false});
+
+  // Hash navigation (smooth within the iframe)
+  $$('a[data-nav]').forEach(a=>{
+    a.addEventListener('click', (e)=>{ const href=a.getAttribute('href'); if(href && href.startsWith('#')){ e.preventDefault(); location.hash = href; document.querySelector(href)?.scrollIntoView({behavior:'smooth', block:'start'}); } }, {passive:false});
+  });
+
+  // Initial render
+  function renderAll(){
+    renderHeader(); renderFooter(); renderHome(); renderAbout(); renderServices(); renderPortfolio('all'); renderBlog(); renderContact();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
